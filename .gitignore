@@ -5,7 +5,7 @@ node_modules/
 .env
 
 # Prisma generated files
-/src/generated/prisma
+/src/generated/
 
 # Compiled files
 dist/
