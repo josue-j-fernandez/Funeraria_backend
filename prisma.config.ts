@@ -12,8 +12,6 @@ export default defineConfig({
     seed: "npm run seed",
   },
 
-  engine: "classic",
-
   datasource: {
     url: env("DATABASE_URL"),
   },
