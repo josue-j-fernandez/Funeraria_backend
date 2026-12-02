@@ -1,16 +1,17 @@
 generator client {
-  provider = "prisma-client-js"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "postgresql"
 }
 
-
 enum RecordStatus {
-  ACTIVE    
-  INACTIVE  
+  ACTIVE
+  INACTIVE
   PENDING
 }
 
@@ -21,31 +22,28 @@ enum UserRole {
 }
 
 model User {
-  id              Int             @id @default(autoincrement())
+  id              Int          @id @default(autoincrement())
   nombre          String
   apellidoPaterno String
   apellidoMaterno String
-  cedula          String          @unique
-  usuario         String          @unique
+  cedula          String       @unique
+  usuario         String       @unique
   contrasena      String
 
+  rol             UserRole     @default(USER)
 
-  rol             UserRole        @default(USER)
+  // CAMPOS DE AUDITORÍA
 
-  // CAMPOS DE AUDITORÍA Y ESTADO
-
-  status          RecordStatus    @default(ACTIVE)
-
-  createdAt       DateTime        @default(now())
-
-  updatedAt       DateTime        @updatedAt
+  status          RecordStatus @default(ACTIVE)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   createdByUserId Int?
-  createdBy       User?           @relation("CreatedRecords", fields: [createdByUserId], references: [id])
+  createdBy       User?        @relation("CreatedRecords", fields: [createdByUserId], references: [id])
 
   updatedByUserId Int?
-  updatedBy       User?           @relation("UpdatedRecords", fields: [updatedByUserId], references: [id])
+  updatedBy       User?        @relation("UpdatedRecords", fields: [updatedByUserId], references: [id])
 
-  createdRecords  User[]          @relation("CreatedRecords")
-  updatedRecords  User[]          @relation("UpdatedRecords")
+  createdRecords  User[]       @relation("CreatedRecords")
+  updatedRecords  User[]       @relation("UpdatedRecords")
 }

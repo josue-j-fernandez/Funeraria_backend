@@ -1,9 +1,7 @@
 // src/seed/seed.ts 
 import bcrypt from "bcrypt";
-import { PrismaClient, UserRole } from "@prisma/client";
-
-const prisma = new PrismaClient();
-
+import { UserRole } from "../generated/prisma/client";
+import { prisma } from "../config/prismaClient";
 async function main() {
   console.log("Iniciando seed de usuarios...");
 

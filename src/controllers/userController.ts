@@ -1,7 +1,7 @@
 //src/controllers/userController.ts
 import { Request, Response } from "express";
 import { UserService } from "../services/userServicio";
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
+import { Prisma } from "../generated/prisma/client";
 
 export const UserController = {
   async getAll(req: Request, res: Response) {
@@ -50,7 +50,7 @@ export const UserController = {
 
       return res.json(updatedUser);
     } catch (error: any) {
-      if (error instanceof PrismaClientKnownRequestError && error.code === 'P2025') {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
             return res.status(404).json({ error: "Usuario no encontrado para la actualización" });
         }
         console.error("Error al actualizar usuario:", error);
@@ -66,7 +66,7 @@ export const UserController = {
         return res.json({ message: "Usuario eliminado correctamente" });
     } catch (error: any) {
 
-        if (error instanceof PrismaClientKnownRequestError && error.code === 'P2025') {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
             return res.status(404).json({ error: "Usuario no encontrado para la eliminación" });
         }
         console.error("Error al eliminar usuario:", error);
