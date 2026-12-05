@@ -1,57 +1,226 @@
-# Funeraria_backend
+\# Sistema web de gestión - Funeraria San Martín
 
-Tecnologías de Backend (API) 
 
-Arquitectura: API RESTful 
 
-Diseñado para responder a métodos HTTP estándar (GET, POST, PUT, DELETE) en rutas específicas (ej., /users y /users/login). 
+\## Backend
 
-Seguridad: JSON Web Tokens (JWT) 
 
-El servidor debe generar un token de sesión tras un login exitoso y validar este token en los headers de todas las rutas protegidas (CRUD). 
 
-Persistencia: Base de Datos Relacional o No Relacional 
+Servidor de aplicaciones del sistema web de gestión
 
-Necesaria para almacenar y recuperar la información de los usuarios (nombres, cédulas, contraseñas hasheadas y roles). 
+administrativa, operativa y económica de la empresa
 
-Entorno (Común): Node.js y Express (o similar como NestJS, Python/Django, etc.). 
+funeraria San Martín.
 
-Node.js es el entorno de ejecución, y Express es el framework principal utilizado para definir las rutas y la lógica de la API. 
 
-Capa de Datos (Común): Prisma ORM (u otro ORM/ODM). 
 
-Utilizado para la comunicación entre el backend y la base de datos, manejando las operaciones CRUD. 
+\## Información del proyecto
 
-Instalacion
-Para levantar el proyecto localmente, sigue estos pasos:
 
-# 1.Clona este repositorio en tu máquina local:
-git clone https://github.com/josue-j-fernandez/Funeraria_backend.git
-# 2.Navega al directorio del proyecto:
-cd Funeraria_backend
-# 3.Instala las dependencias necesarias:
-npm install a ambos y tener pgadmin 18
-crear una base ded datos llamada funeraria
-# 4.Configuración del Entorno (.env)
-El servidor necesita conocer la ubicación de la base de datos y las claves secretas. Estos valores se almacenan en un archivo invisible llamado .env.
-En la raíz de la carpeta del Backend, crea un archivo llamado .env.
-Copia y pega la estructura de configuración (generalmente desde un archivo .env.example) y completa los valores. Los más críticos son:
-DATABASE_URL: La cadena de conexión a tu base de datos PostgreSQL.
-JWT_SECRET: Una clave larga y aleatoria, única para tu proyecto, usada para firmar los tokens de sesión.
-PORT: El puerto donde el servidor escuchará (e.g., 5000).
 
-# 5.Configuración de la Base de Datos (Prisma)
-Si utilizas Prisma para gestionar tu base de datos, debes ejecutar las migraciones para crear las tablas (User) que tu API necesita.
-Asegúrate de que tu servidor de base de datos PostgreSQL esté activo.
-Desde la terminal en la carpeta del Backend, ejecuta la migración:
+\- \*\*Autor:\*\* Josué Omar Jiménez Fernández
 
-npx prisma migrate dev
+\- \*\*Universidad:\*\* Universidad Salesiana de Bolivia
 
-(Opcional) Carga de Datos Iniciales: Si tienes datos semilla para crear un usuario administrador inicial o datos de prueba
+\- \*\*Carrera:\*\* Ingeniería de Sistemas
 
-npm run seed
+\- \*\*Modalidad:\*\* Proyecto de Grado
 
-# 6. Inicia el servidor de desarrollo:
+\- \*\*Estado:\*\* Prototipo preliminar en desarrollo
+
+
+
+\## Descripción
+
+
+
+API REST destinada a gestionar las solicitudes
+
+provenientes de la aplicación web, procesar las
+
+operaciones del sistema y administrar la información
+
+almacenada en una base de datos relacional.
+
+
+
+\## Funcionalidades previstas
+
+
+
+\- Autenticación y autorización de usuarios.
+
+\- Gestión de usuarios y roles.
+
+\- Administración de clientes y contratos.
+
+\- Registro de servicios funerarios.
+
+\- Seguimiento de estados operativos.
+
+\- Gestión de precios y costos.
+
+\- Cálculo de márgenes económicos.
+
+\- Procesamiento de reportes e indicadores.
+
+
+
+\## Tecnologías
+
+
+
+\- Node.js
+
+\- TypeScript
+
+\- Express
+
+\- PostgreSQL
+
+\- Prisma ORM
+
+\- JSON Web Token (JWT)
+
+\- bcrypt
+
+
+
+\## Arquitectura
+
+
+
+El backend forma parte de una arquitectura
+
+cliente-servidor y se comunica con el frontend
+
+mediante una API REST.
+
+
+
+\## Requisitos
+
+
+
+\- Node.js y npm.
+
+\- PostgreSQL.
+
+\- Git.
+
+
+
+\## Instalación y ejecución
+
+
+
+\### Clonar el repositorio
+
+
+
+```bash
+
+git clone https://github.com/josue-j-fernandez/Funeraria\_backend.git
+
+cd Funeraria\_backend
+
+```
+
+
+
+\### Instalar dependencias
+
+
+
+```bash
+
+npm install
+
+```
+
+
+
+\### Configuración
+
+
+
+Configurar una base de datos PostgreSQL local
+
+y las variables de entorno requeridas por el proyecto.
+
+
+
+Las credenciales y claves privadas no deben
+
+publicarse en el repositorio.
+
+
+
+\### Configuración de Prisma
+
+
+
+```bash
+
+npx prisma generate
+
+npx prisma migrate deploy
+
+```
+
+
+
+\### Ejecutar el servidor
+
+
+
+```bash
+
 npm run dev
-# 7. Abre tu navegador y visita 
-Server running on http://localhost:3000 para ver la aplicación en funcionamiento.
+
+```
+
+
+
+Dirección local prevista:
+
+
+
+http://localhost:5000
+
+
+
+\## Repositorio frontend
+
+
+
+https://github.com/josue-j-fernandez/Funeraria\_frontend
+
+
+
+En el repositorio frontend se encuentra la descripción
+
+general del Proyecto de Grado, sus objetivos,
+
+beneficiarios, componentes, resultados esperados,
+
+limitaciones y escenario de uso previsto.
+
+
+
+\## Consideraciones
+
+
+
+El backend corresponde a una etapa preliminar
+
+de desarrollo del Proyecto de Grado.
+
+
+
+Para las pruebas y demostraciones se utilizarán
+
+datos ficticios. No se publicará información
+
+personal, económica o institucional confidencial.
+
